@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Record game behavior in the browser or Godot, sync markers with lab equipment and validate sessions with PsyGames Lab.">
+  <title>PsyGames Lab · Turn gameplay into research data</title>
+  <link rel="icon" href="assets/lab.png">
+  <link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')</script>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18M13 4l8 8-8 8"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M5 3v18l15-9Z"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6M18.4 18.4 20 20M4 20l1.6-1.6M18.4 5.6 20 4"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+  <symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5A11.8 11.8 0 0 0 8.3 23.6c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.4-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a12 12 0 0 1 6 0C17.4 4.8 18.4 5 18.4 5c.7 1.7.2 3 .1 3.3a4.6 4.6 0 0 1 1.3 3.2c0 4.6-2.9 5.7-5.5 6 .4.4.8 1.1.8 2.2V23c0 .3.2.7.8.6A11.8 11.8 0 0 0 12 .5Z"/></symbol>
+</svg>
+<header class="wrap">
+  <a class="brand" href="#top"><img src="assets/lab.png" alt="" width="54" height="54">PsyGames Lab</a>
+  <nav id="nav">
+    <a href="#toolkit"><span data-zh="工具库">Toolkit</span></a>
+    <a href="#start"><span data-zh="快速开始">Quick start</span></a>
+    <a href="#games"><span data-zh="游戏">Games</span></a>
+    <a href="#docs"><span data-zh="文档">Docs</span></a>
+    <a class="github" href="https://github.com/psygames-lab"><svg aria-hidden="true" width="21" height="21" class="icon"><use href="#gh"/></svg> GitHub <svg aria-hidden="true" width="15" height="15" class="icon"><use href="#out"/></svg></a>
+  </nav>
+  <div class="options">
+    <button id="language" lang="zh-CN">中文</button>
+    <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg aria-hidden="true" width="22" height="22" class="icon"><use href="#moon"/></svg><svg aria-hidden="true" width="22" height="22" class="icon"><use href="#sun"/></svg></button>
+    <button id="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" class="icon"><use href="#menu"/></svg></button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="intro">
+      <h1><span data-zh="把游戏行为">Turn gameplay</span><br><span data-zh="转化为">into research</span><br><em><span data-zh="研究数据。">data.</span></em></h1>
+      <p><span data-zh="用浏览器或 Godot 游戏采集行为事件。需要时，接入脑电标记和 OBS 录制。">Record events in a browser or Godot game. Add EEG markers and OBS recording when you need them.</span></p>
+      <div class="actions">
+        <a href="#start" class="button primary"><span data-zh="快速开始">Get started</span> <svg aria-hidden="true" width="20" height="20" class="icon"><use href="#arrow"/></svg></a>
+        <button id="try" class="button"><svg aria-hidden="true" width="18" height="18" class="icon"><use href="#play"/></svg> <span data-zh="体验网页演示">Try the web demo</span></button>
+      </div>
+    </div>
+    <div id="demo">
+      <div class="topbar"><i></i><i></i><i></i>
+        <span id="marker" hidden><span data-zh="模拟标记 17">Mock marker 17</span></span>
+        <button id="exports" hidden><span data-zh="结束并保存">Finish & save</span> ↓</button>
+      </div>
+      <button id="stage" aria-label="Jump">
+<svg class="land" viewBox="0 0 600 328" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#d6b8ff"/><stop offset="1" stop-color="#f2dcff"/>
+    </linearGradient>
+    <linearGradient id="hill" x2="0" y2="1">
+      <stop stop-color="#c095ec"/><stop offset="1" stop-color="#9762ca"/>
+    </linearGradient>
+    <path id="cloud" d="M0 39C-3 31 8 24 20 25C16 11 33 1 44 8C54 -13 88 -7 90 20C117 15 122 39 109 40H7Q1 40 0 39Z"/>
+    <g id="shine" fill="#ffe067">
+      <path d="M0 -13Q1 -2 10 0Q2 1 0 13Q-1 2 -10 0Q-1 -2 0 -13Z"/>
+    </g>
+  </defs>
+  <rect width="600" height="328" fill="url(#sky)"/>
+  <g fill="#fff9ef">
+    <use href="#cloud" transform="translate(48 61) scale(1.07)"/>
+    <use href="#cloud" transform="translate(461 32) scale(.86)"/>
+    <use href="#cloud" transform="translate(365 125) scale(.43)" opacity=".63"/>
+  </g>
+  <path d="M0 148Q34 142 84 189Q140 131 257 255Q345 161 399 181Q522 98 600 163V328H0" fill="#c6a0ef"/>
+  <path d="M0 252Q83 155 176 217T345 224T500 209T600 222V328H0" fill="url(#hill)"/>
+  <path d="M0 292Q89 208 174 270T324 271Q415 192 480 251T600 261V328H0" fill="#8d53bd"/>
+  <g fill="#51207b" stroke="#350c54" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-10 225H160Q188 225 177 259L164 290 170 342H-10M610 203H433Q407 203 417 242L437 333H610"/>
+    <path fill="#fff" opacity=".09" stroke="none" d="M33 245L84 284 59 315 69 340H-8V245M594 213L528 279 536 336H618Z"/>
+    <path fill="#36134f" stroke="none" d="M-5 252L22 262 38 255 63 259 110 251 131 267 163 253 177 255V226H-5M420 240L440 236 460 247 485 229 523 245 556 218H606V199H428"/>
+    <path fill="#ffcf3e" d="M-8 217H52Q37 199 45 197Q51 195 61 206Q61 184 69 188Q74 190 76 207Q84 196 89 200Q94 203 83 217H156C177 217 193 225 192 244Q190 254 172 241Q160 265 137 240Q126 261 101 239Q84 264 67 242Q53 256 38 241Q25 260 9 243L-7 246Z"/>
+    <path fill="#ffcf3e" d="M609 195H564Q575 178 569 175Q564 173 553 184Q551 163 544 164Q538 166 539 183Q526 166 522 173Q519 177 531 195H440C416 195 401 209 401 224Q405 237 424 223Q445 251 458 219Q482 246 501 219Q523 243 540 219Q561 245 583 220L610 227Z"/>
+    <path stroke="#ffd66b" stroke-width="5" d="M12 224H48M124 224H154M454 202H511"/>
+  </g>
+  <g fill="#a768c1">
+    <path d="M92 278q-7 10 5 9l15-3q13-6 7-12q-6-3-27 6M129 298q4-8 12-8q8-1 4 7q-12 16-16 1M474 264q12-5 19 1l-2 11q-11 4-17-12M532 254q-5-8 18-13q13-4 6 7l-18 15Z"/>
+    <path stroke="#ca8ddb" stroke-width="6" stroke-linecap="round" d="M566 302l-3-18m-7 17l-8-11m27 11l5-13"/>
+  </g>
+  <path id="arc" d="M144 211Q297 93 454 189" fill="none" stroke="#451567" stroke-width="4.5" stroke-dasharray="10 14" stroke-linecap="round"/>
+  <ellipse id="shadow" cx="145" cy="220" rx="26" ry="4" opacity="0" fill="#bc6b22"/>
+  <g id="coin" transform="translate(429 126)">
+    <g class="float">
+      <ellipse rx="23" ry="28" fill="#ffcf27" stroke="#411051" stroke-width="5"/>
+      <ellipse rx="15" ry="21" fill="#f39c16"/>
+      <path d="M0 -9V10" stroke="#ffea6d" stroke-width="8" stroke-linecap="round"/>
+      <path d="M-16 -12Q-13 -19 -7 -21" stroke="#fff49a" stroke-width="4" stroke-linecap="round" fill="none"/>
+    </g>
+  </g>
+  <g id="bunny" transform="translate(283 103) rotate(-4) scale(1.08)" fill="#fffaf0" stroke="#36094c" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="-52" cy="19" r="12"/>
+    <g id="legs">
+      <path d="M-17 16Q-59 18 -48 34Q-37 42 -14 29L-8 24" fill="#f3deed"/>
+    </g>
+    <path d="M-46 26C-51 13 -29 -11 -9 -16L12 -10Q23 11 0 22Q-9 29 -23 28"/>
+    <path id="foot" d="M-45 15Q-75 39 -61 46Q-51 53 -19 27"/>
+    <path d="M-43 14L-36 19M-60 40l2 5" stroke-width="2.5"/>
+    <path id="scarf" fill="#8a48ce" d="M-9 -14C-32 -5 -34 -31 -58 -26Q-65 -26 -71 -11C-40 -16 -43 11 -8 -5Z"/>
+    <path d="M-13 -14Q-14 -5 5 2Q16 6 21 -4L17 -13Z" fill="#a064e8"/>
+    <path id="paw" d="M4 9C18 14 36 26 40 14Q44 3 15 -4"/>
+    <g id="head">
+      <path d="M-7 -16C-33 -23 -63 -37 -56 -49Q-49 -61 -6 -39C-30 -55 -42 -66 -33 -74Q-21 -84 15 -52C35 -55 65 -35 61 -14C59 4 28 4 10 -3Q-7 -7 -10 -25Z" fill="#fffaf0" stroke="none"/>
+      <path d="M-7 -16C-34 -22 -63 -37 -56 -49Q-49 -61 -6 -39C-30 -55 -42 -66 -33 -74Q-21 -84 15 -52C35 -55 65 -35 61 -14C59 4 28 4 10 -3Q-7 -7 -10 -25"/>
+      <path d="M-44 -45Q-31 -43 -23 -37" stroke="#f4c8cd" stroke-width="5"/>
+      <path d="M13 -26q3 9 10 3M41 -27q5 8 10 0M29 -17q4 6 8 -1" fill="none" stroke-width="3.6"/>
+      <ellipse cx="12" cy="-16" rx="5" ry="2.8" fill="#ffb3b7" stroke="none"/>
+    </g>
+  </g>
+  <g id="rest" opacity="0" fill="#fffaf0" stroke="#36094c" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="-40" cy="-22" r="12"/>
+    <path d="M-9 -59Q28 -55 28 -18Q45 -3 33 -1H-24Q-37 -2 -37 -20Q-37 -44 -9 -59Z"/>
+    <path d="M-23 -33C-7 -39 1 -25 -5 -13Q13 -11 10 -1H-23"/>
+    <path d="M17 -25L18 -14Q26 -8 24 -2"/>
+    <path fill="#9050d6" d="M-10 -55Q-45 -70 -63 -41Q-51 -45 -43 -41Q-30 -34 -10 -45Z"/>
+    <path fill="#a56fea" d="M-19 -53Q6 -49 24 -48Q31 -37 22 -36Q-14 -32 -19 -53Z"/>
+    <use href="#head" transform="translate(-2 -47) rotate(19)"/>
+  </g>
+  <g id="spark" opacity="0"><use href="#shine" x="-22" y="-12"/><use href="#shine" x="18" y="-21"/><use href="#shine" x="6" y="14"/></g>
+</svg>
+      </button>
+      <div class="scope">
+        <div class="controls">
+          <button id="jump"><svg aria-hidden="true" width="17" height="17" class="icon"><use href="#play"/></svg> <span data-zh="跳跃">Jump</span> <kbd><span data-zh="空格">Space</span></kbd></button>
+          <output id="stamp">jump · 1.24 s</output>
+          <span id="count" hidden></span>
+        </div>
+        <div class="signals">
+          <div><span data-zh="事件">Events</span></div><div><span data-zh="模拟脑电">Sim. EEG</span></div>
+          <svg viewBox="0 0 400 76" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 19H400" stroke="currentColor" stroke-width="2"/>
+            <g id="events"><rect x="34" y="12" rx="4" width="42" height="14"/><rect x="191" y="12" rx="4" width="44" height="14"/><rect x="326" y="12" width="36" height="14" rx="4"/></g>
+            <path id="wave" fill="none" stroke-width="2.6" stroke-linejoin="round"/>
+            <path id="cursor" d="M213 0V76" stroke-width="3" stroke="#f5a900"/>
+            <circle cx="213" cy="19" r="5" fill="#ffcc35"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="toolkit">
+    <div class="heading">
+      <h2><span data-zh="研究工具库">The toolkit</span></h2>
+      <a href="https://github.com/orgs/psygames-lab/repositories"><span data-zh="全部仓库">View all repositories</span> <svg aria-hidden="true" width="17" height="17" class="icon"><use href="#out"/></svg></a>
+    </div>
+    <div class="modules">
+      <a href="https://github.com/psygames-lab/psyweb">
+        <img class="mark" src="assets/psyweb.png" width="130" height="130" alt="">
+        <h3>PsyWeb</h3><span data-zh="用 JavaScript 采集浏览器事件。">Capture browser events in JavaScript.</span>
+      </a>
+      <a href="https://github.com/psygames-lab/psygodot">
+        <img class="mark" src="assets/psygodot.png" width="130" height="130" alt="">
+        <h3>PsyGodot</h3><span data-zh="用 GDScript 记录游戏行为与输入。">Log gameplay and input with GDScript.</span>
+      </a>
+      <a href="https://github.com/psygames-lab/psybridge">
+        <img class="mark" src="assets/psybridge.png" width="130" height="130" alt="">
+        <h3>PsyBridge</h3><span data-zh="通过 LSL 或串口打标，控制 OBS 录制。">Send LSL or serial markers and control OBS.</span>
+      </a>
+      <a href="https://github.com/psygames-lab/psyspec">
+        <img class="mark" src="assets/psyspec.png" width="130" height="130" alt="">
+        <h3>PsySpec</h3><span data-zh="验证不同引擎导出的会话文件。">Validate session files across engines.</span>
+      </a>
+    </div>
+  </section>
+  <section id="start">
+    <div class="instructions">
+      <h2><span data-zh="记录第一次会话">Record your first session</span></h2>
+      <p><span data-zh="在本机启动，无需外接设备。">Start locally. No hardware required.</span></p>
+      <a id="guide" href="https://github.com/psygames-lab/psyweb#try-the-demo"><span data-zh="查看指南">Read the guide</span> <svg aria-hidden="true" width="18" height="18" class="icon"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="terminal">
+      <div class="tabs">
+        <button aria-pressed="true" data-tab="web">Web</button>
+        <button aria-pressed="false" data-tab="godot">Godot</button>
+        <button aria-pressed="false" data-tab="bridge">Bridge</button>
+        <button id="copyCode" aria-label="Copy commands"><svg aria-hidden="true" width="18" height="18" class="icon"><use href="#copy"/></svg><span role="status"></span></button>
+      </div>
+      <pre id="commands"></pre>
+      <p id="step"></p>
+    </div>
+  </section>
+  <section id="games" class="block">
+    <div class="heading">
+      <h2><span data-zh="实验室游戏">Games in the lab</span></h2>
+      <a href="https://github.com/psygames-lab/"><span data-zh="在 GitHub 探索">Explore on GitHub</span> <svg aria-hidden="true" width="17" height="17" class="icon"><use href="#out"/></svg></a>
+    </div>
+    <div class="games">
+      <a href="https://github.com/psygames-lab/temple-run"><img src="assets/relic.png" loading="lazy" width="640" height="360" alt=""><h3><span data-zh="遗光疾行">Relic Run</span> <svg aria-hidden="true" width="20" height="20" class="icon"><use href="#out"/></svg></h3><span data-zh="在神庙遗迹的三条跑道间切换，躲避障碍。">Dodge obstacles across three lanes in a ruined temple.</span></a>
+      <a href="https://github.com/psygames-lab/arena-survivor"><img src="assets/arena.png" loading="lazy" width="640" height="360" alt=""><h3>Arena Survivor <svg aria-hidden="true" width="20" height="20" class="icon"><use href="#out"/></svg></h3><span data-zh="操控机器人，完成三分钟的生存任务。">Steer a robot through a three-minute survival task.</span></a>
+    </div>
+  </section>
+  <section id="docs" class="block docs">
+    <div><h2><span data-zh="文档与架构">Docs & architecture</span></h2>
+      <p><span data-zh="选择一个 SDK 在本地记录行为。需要设备时，再通过 WebSocket 连接 PsyBridge。">Choose one SDK to save behavior locally. Connect to PsyBridge over WebSocket only when you need equipment.</span></p>
+      <a href="https://github.com/psygames-lab/.github/blob/main/profile/README.md#architecture"><span data-zh="查看系统架构">See the architecture</span> <svg aria-hidden="true" width="17" height="17" class="icon"><use href="#out"/></svg></a>
+    </div>
+    <div class="links">
+      <a href="https://github.com/psygames-lab/psyweb#record-a-session"><span data-zh="浏览器事件">Browser events</span> <small>PsyWeb</small><svg aria-hidden="true" width="17" height="17" class="icon"><use href="#out"/></svg></a>
+      <a href="https://github.com/psygames-lab/psygodot#record-a-session"><span data-zh="Godot 集成">Godot integration</span> <small>PsyGodot</small><svg aria-hidden="true" width="17" height="17" class="icon"><use href="#out"/></svg></a>
+      <a href="https://github.com/psygames-lab/psybridge#devices"><span data-zh="脑电标记和 OBS">EEG markers & OBS</span> <small>PsyBridge</small><svg aria-hidden="true" width="17" height="17" class="icon"><use href="#out"/></svg></a>
+      <a href="https://github.com/psygames-lab/psyspec#check-a-session"><span data-zh="会话验证">Session validation</span> <small>PsySpec</small><svg aria-hidden="true" width="17" height="17" class="icon"><use href="#out"/></svg></a>
+    </div>
+  </section>
+  <section class="block roadmap" id="roadmap">
+    <div class="heading"><h2><span data-zh="后续规划">On the roadmap</span></h2><a href="https://github.com/psygames-lab/.github/blob/main/profile/README.md#roadmap"><span data-zh="查看路线图">View roadmap</span> <svg aria-hidden="true" width="17" height="17" class="icon"><use href="#out"/></svg></a></div>
+    <div class="modules">
+      <div><img class="mark" loading="lazy" src="assets/psyunity.png" width="76" height="76" alt=""><h3>PsyUnity</h3><span data-zh="用 C# 采集 Unity 事件。">Unity events in C#.</span></div>
+      <div><img class="mark" loading="lazy" src="assets/psyunreal.png" width="76" height="76" alt=""><h3>PsyUnreal</h3><span data-zh="支持 C++ 和蓝图。">C++ and Blueprint support.</span></div>
+      <div><img class="mark" loading="lazy" src="assets/psybench.png" width="76" height="76" alt=""><h3>PsyBench</h3><span data-zh="可视化回放和标注会话。">Replay and annotate sessions.</span></div>
+      <div><img class="mark" loading="lazy" src="assets/psyanalysis.png" width="76" height="76" alt=""><h3>PsyAnalysis</h3><span data-zh="HED、格式转换和统计分析。">HED, data conversion and statistics.</span></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <a class="brand" href="#top"><img src="assets/lab.png" alt="" width="34" height="34">PsyGames Lab</a>
+  <a href="https://github.com/psygames-lab/.github/blob/main/CONTRIBUTING.md"><span data-zh="参与开发">Contribute</span> <svg aria-hidden="true" width="16" height="16" class="icon"><use href="#out"/></svg></a>
+  <a href="#top"><span data-zh="回到顶部">Back to top</span> ↑</a>
+</footer>
+<dialog id="files" aria-labelledby="saveTitle">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <h3 id="saveTitle"><span data-zh="你的跳跃会话">Your jump session</span></h3>
+  <p id="summary"></p>
+  <p><span data-zh="PsyWeb 已在本地记录跳跃和模拟标记。脑电曲线为模拟信号。刷新页面前，请将两个文件保存至同一目录。">PsyWeb recorded your jumps and mock markers locally. The EEG trace is simulated. Save both files in the same folder before reloading.</span></p>
+  <div id="downloads"></div>
+  <a href="https://github.com/psygames-lab/psyspec#check-a-session"><span data-zh="用 PsySpec 验证">Validate with PsySpec</span> <svg aria-hidden="true" width="15" height="15" class="icon"><use href="#out"/></svg></a>
+  <button id="again" class="button primary"><span data-zh="开始新会话">New session</span></button>
+</dialog>
+</body>
+</html>
